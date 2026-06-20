@@ -1,0 +1,38 @@
+import re
+import os
+
+# Input file name
+input_file = "input.txt"
+output_file = "emails.txt"
+
+# Check if input file exists
+if not os.path.exists(input_file):
+    print(f"Error: '{input_file}' file not found!")
+    print("Create 'input.txt' in the same folder as this script and add some email addresses.")
+else:
+    # Read file content
+    with open(input_file, "r", encoding="utf-8") as file:
+        text = file.read()
+
+    # Extract email addresses using Regular Expression
+    emails = re.findall(
+        r'[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}',
+        text
+    )
+
+    # Save emails to output file
+    with open(output_file, "w", encoding="utf-8") as file:
+        for email in emails:
+            file.write(email + "\n")
+
+    print(f"\nEmail addresses extracted successfully!")
+    print(f"Total emails found: {len(emails)}")
+    print(f"Saved to: {output_file}")
+
+    # Display extracted emails
+    if emails:
+        print("\nExtracted Emails:")
+        for email in emails:
+            print(email)
+    else:
+        print("\nNo email addresses found in the file.")
